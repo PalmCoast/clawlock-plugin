@@ -1,0 +1,23 @@
+{
+  "name": "clawlock",
+  "description": "Identity, credential vault, and audit security for AI agents. Register agents with Ed25519 identity, store API keys in AES-256-GCM encrypted vault, enforce least-privilege scopes, and query immutable audit logs. Built for OpenClaw, Claude Code, and any MCP runtime.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AgentHive Inc.",
+    "email": "coltsinsider@gmail.com",
+    "url": "https://agenthiveinc.com"
+  },
+  "homepage": "https://clawlock-security.netlify.app",
+  "repository": "https://github.com/PalmCoast/clawlock-plugin",
+  "license": "BUSL-1.1",
+  "keywords": [
+    "security",
+    "identity",
+    "credential-vault",
+    "audit",
+    "mcp",
+    "ai-agents",
+    "encryption",
+    "openclaw"
+  ]
+}

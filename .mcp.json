@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "clawlock": {
+      "command": "npx",
+      "args": ["-y", "clawlock-mcp-server"],
+      "env": {}
+    }
+  }
+}
