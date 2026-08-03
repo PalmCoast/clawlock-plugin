@@ -1,0 +1,7 @@
+# Root Netlify config for Git-based deploys of the REN Water preview site.
+# The site content lives in the renwater/ subdirectory; `base` points Netlify there,
+# and renwater/netlify.toml supplies the publish dir, headers, and redirects.
+[build]
+  base = "renwater"
+  publish = "."
+  command = ""
