@@ -1,0 +1,19 @@
+# REN Water — Netlify deploy config
+# Publish the static site from the renwater/ directory.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/whole-house"
+  to = "/pages/collection.html"
+  status = 200
+
+[[redirects]]
+  from = "/product"
+  to = "/pages/product.html"
+  status = 200
