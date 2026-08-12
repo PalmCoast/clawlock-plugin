@@ -396,3 +396,49 @@ ul { margin: 0; padding: 0; list-style: none; }
   [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
   [data-reveal].in { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   v2 — data-driven catalog states
+   Added by First Deploy AI, 2026-08-05. Supports catalog.json rendering:
+   pending SKU categories, empty review state, and ?audit=1 QA mode.
+   ========================================================================== */
+
+/* Loading skeleton while catalog.json resolves */
+.tier-skeleton { min-height: 380px; border-radius: 14px;
+  background: linear-gradient(100deg,#EAF3FB 30%,#f7fbff 50%,#EAF3FB 70%);
+  background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Category awaiting client SKU data */
+.card-pending { opacity: .78; border-style: dashed; }
+.card-pending .media.pending { background: #EAF3FB; color: #1273D4; }
+.price.pending { color: #5b7085; font-weight: 600; font-size: .95rem; }
+
+.sku-count { display:inline-block; margin-left:.4rem; padding:.15rem .55rem;
+  border-radius:999px; background:#EAF3FB; color:#0A2540;
+  font-size:.78rem; font-weight:600; vertical-align:middle; }
+
+.sku-sections .prod-grid { margin-top: 20px; }
+
+/* Reviews empty state — shown until a verified source is connected */
+.rev-empty { grid-column: 1 / -1; text-align: center; padding: 34px 22px;
+  border: 1px dashed #cfe0ef; border-radius: 14px; background: #f7fbff;
+  color: #35506a; }
+.rev-empty strong { color: #0A2540; }
+.rev-empty p { margin: .35rem 0; }
+
+.load-err { grid-column: 1 / -1; padding: 22px; text-align: center;
+  color: #5b7085; background: #f7fbff; border-radius: 12px; }
+
+/* --- Audit mode (?audit=1) — internal QA only, never client-facing ------- */
+.audit-flag { color: #b45309; font-size: .8em; cursor: help; }
+.audit-note { margin-top: 6px; padding: 4px 8px; border-radius: 6px;
+  background: #fff7ed; color: #9a3412; font-size: .74rem;
+  font-family: ui-monospace, Menlo, monospace; }
+.audit-suppressed { outline: 2px dashed #f59e0b; outline-offset: 2px;
+  opacity: .55; position: relative; }
+body.audit-mode::before { content: "AUDIT MODE — orange = placeholder data or suppressed claim";
+  position: fixed; z-index: 9999; inset: 0 0 auto 0; padding: 6px 12px;
+  background: #9a3412; color: #fff; font-size: .76rem; letter-spacing: .02em;
+  font-family: ui-monospace, Menlo, monospace; text-align: center; }
+body.audit-mode { padding-top: 28px; }

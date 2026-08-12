@@ -1,57 +1,108 @@
-# REN Water — Site Redesign (v1)
+# REN Water — Site Rebuild (v2, data-driven)
 
-A conversion-optimized, "machine-like" storefront redesign for **renwater.com**,
-built to be structurally interchangeable with the leading whole-home water
-filtration brands (SpringWell, Aquasana). Every graphic is original (CSS +
-inline SVG) — no third-party imagery or copied assets.
+Conversion-optimized storefront rebuild for **renwater.com**.
+Built by First Deploy AI (AgentHive Inc.) — REN Water Growth Sprint, Phase 1.
 
-> Iteration 1. Client sends content/feature updates over the 60-day build window.
-> This is a static prototype for review; it maps cleanly onto the current
-> Shopify catalog (collections → tiers → products) when we port the theme.
+> **v2 change:** all product data moved out of markup into `data/catalog.json`,
+> and every unverifiable marketing claim is now gated behind explicit client
+> sign-off. See "Claim gating" below — this is a cutover requirement, not a preference.
+
+> **v2.1 — 2026-08-12 (hardening + SEO):**
+> - **Closed a claim-gate leak.** "120-day money-back guarantee" and "Lifetime warranty"
+>   were still rendering ungated in the announcement bar, hero chips, product assurance
+>   row, collection banner, and FAQ; the collection/product `<meta>` descriptions still
+>   said "NSF-certified." All are now gated or reworded. If this had cut over, unverified
+>   claims would have shipped.
+> - **Hardened `verify_claims.py`** — it now matches **case-insensitively** and scans
+>   `<meta>`/OG tags (including self-closing), which is why it passed before despite the leak.
+> - **Schema + SEO (Phase 1):** JSON-LD (`Organization`+`WebSite` always; `LocalBusiness`
+>   when `site.nap.verified`; `Product` per verified SKU) emitted from `catalog.js`; unique
+>   claim-free meta descriptions, canonical + OG tags on every page.
+> - **`site.nap`** added to `catalog.json` as a hard gate for LocalBusiness schema + GBP.
+> - See `docs/` for the sprint tracker, Shopify cutover plan, and reputation/SEO playbook.
 
 ## What's here
 
 | File | Purpose |
 |---|---|
-| `index.html` | Homepage — the full template (hero, category grid, system selector, tier pricing, value props, contaminant panel, reviews, guarantees, FAQ, CTA, footer) |
-| `pages/collection.html` | Category/collection listing template (filter sidebar + product grid) |
-| `pages/product.html` | Product-detail template (gallery, configurable buy box, specs, reviews) |
-| `assets/styles.css` | Design system — tokens, components, responsive layout |
-| `assets/app.js` | Progressive-enhancement JS (mobile nav, reveal-on-scroll, variant + cart demo) |
-| `netlify.toml` | Deploy config |
+| `data/catalog.json` | **Single source of truth.** Every product, price, spec and claim gate. |
+| `index.html` | Homepage — tiers + 3 new SKU sections render from catalog.json |
+| `pages/collection.html` | Collection grid — renders from catalog.json |
+| `pages/product.html` | Product detail template |
+| `assets/catalog.js` | Renderer + claim gate enforcement |
+| `assets/styles.css` | Design system + v2 pending/empty/audit states |
+| `assets/app.js` | Nav, scroll reveal, variant + cart interactions |
+| `build/intake_to_catalog.py` | Converts the client's filled intake sheet → catalog.json |
+| `build/verify_claims.py` | **Pre-deploy gate.** Fails if any ungated claim would ship. |
+| `build/smoke.py` | Browser render test |
+| `build/refactor.py`, `refactor2.py` | One-time v1→v2 migration (kept for audit trail) |
 
-## The interchangeable model
+## Loading client SKUs
 
-The segment shares one high-converting structure. This build encodes it so REN,
-SpringWell, and Aquasana-style catalogs slot into the same components:
+1. Client returns `REN_Water_SKU_Intake_v1.xlsx`.
+2. `python3 build/intake_to_catalog.py path/to/returned.xlsx`
+3. `python3 build/verify_claims.py` — must PASS.
+4. Deploy.
 
-- **Categories:** Whole-House · Reverse Osmosis · Salt-Free Softeners · PFAS · Well Water · Replacements
-- **Tiers:** Essential → Premium → Ultimate (with optional UV / PFAS add-ons)
-- **Trust system:** NSF/ANSI certified · Made in America · 120-day guarantee · lifetime warranty · 0% APR financing
+The converter validates as it goes and **refuses to write** on bad data:
+missing SKUs or prices, duplicate SKUs, unknown categories, orphan variants, or a
+claim marked YES with no named approver.
 
-## Brand tokens (edit in `assets/styles.css`)
+## The three new SKU sections
 
-- Navy `#0A2540` · Primary blue `#1273D4` · Aqua accent `#14B8C4` · Sky tint `#EAF3FB`
-- Type: Inter (Google Fonts) with a system fallback stack
+`Well Water Systems`, `Replacement Filters & Media`, and `Water Test Kits` are
+built and live on the homepage now. With no SKUs in `catalog.json` they render a
+clean "coming soon" empty state. Add products with those category codes and the
+sections populate automatically — no markup changes.
+
+Replacements and Test Kits exist because the proposal names them as cart upsells
+at the highest-intent moment. They are revenue surface, not filler.
+
+## Claim gating — read before deploying
+
+The v1 prototype contained content that **must not** reach the client's live domain:
+
+- **Fabricated testimonials** — six "Verified buyer" reviews across the homepage
+  and PDP, plus an invented "4.8 / 5 from 3,900+ reviews" rating summary and a
+  "4.8 · 1,420 reviews" PDP rating. All removed. REN Water has zero real reviews
+  today; that is the problem this engagement exists to solve.
+- **0% APR financing** — asserted in 12 places sitewide. **Resolved 2026-08-05:**
+  REN Water runs their own Affirm merchant account, so financing is real and the gate
+  is now open. The *rate* claim is not: all "0% APR" copy was replaced with provider
+  wording ("Pay over time with Affirm"). Affirm merchant programs commonly run 0-36%
+  APR and an advertised rate must match the program actually offered (TILA / Reg Z).
+  If REN's program is genuinely 0% APR, set `apr_text` in catalog.json and keep the
+  written confirmation on file.
+- **NSF/ANSI certification, Made in America, 120-day guarantee, lifetime warranty** —
+  all unverified. Note the proposal specifies a *limited* lifetime warranty; v1 said
+  "Lifetime Warranty" unqualified.
+
+Every one of these is now wrapped in `data-claim="<key>"` and switched **off** in
+`catalog.json`. `catalog.js` strips them at render time. They come back only when
+the corresponding flag is flipped, which the converter does only from a YES plus a
+named approver on the Claims & Approvals tab.
+
+**`build/verify_claims.py` must pass before any deploy to renwater.com.** It walks
+the DOM and fails the build if any claim string sits outside a gated element.
+
+## Audit mode
+
+Append `?audit=1` to any URL. Placeholder data and suppressed claims are flagged
+in orange. Internal QA only — never share an audit link with the client.
 
 ## Preview locally
 
 ```bash
-cd renwater
-python3 -m http.server 8080   # then open http://localhost:8080
+python3 -m http.server 8080   # http://localhost:8080
 ```
 
-## Deploy (AgentHive workflow)
+`catalog.json` is loaded via `fetch`, so `file://` will not work — use the server.
 
-Static site — deploy the `renwater/` directory to Netlify:
+## Still outstanding for cutover
 
-```bash
-netlify deploy --dir=renwater --prod --site=<SITE_ID>
-```
-
-## Open questions for the client (v2 inputs)
-
-- Final brand palette, logo, and any real photography they want swapped in
-- Real product names, SKUs, prices, and specs from the Shopify catalog
-- Whether v-final ships as a Shopify theme (Liquid) or headless front end
-- Copy for About, reviews source (Trustpilot/Judge.me), and financing partner
+- Real SKUs, prices, and specs (intake sheet sent 8/5)
+- Written claim approvals (Claims & Approvals tab)
+- Verified review source connected (Trustpilot / Judge.me / Google)
+- Final brand palette, logo, and any real photography
+- Decision: Shopify theme (Liquid) vs headless front end
+- Shopify checkout continuity plan — scoped in week one

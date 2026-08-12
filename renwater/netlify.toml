@@ -17,3 +17,9 @@
   from = "/product"
   to = "/pages/product.html"
   status = 200
+
+# catalog.json must never be cached — SKU updates go live immediately.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
