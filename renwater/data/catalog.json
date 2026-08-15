@@ -1,0 +1,287 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "generated": "2026-08-05",
+    "owner": "First Deploy AI / AgentHive Inc.",
+    "notes": "Single source of truth for the REN Water storefront. Every price, spec, and product string on the site renders from this file. Do not hardcode product data into HTML. Fields with verified=false are placeholder values from the v1 prototype and MUST be replaced from the client SKU intake sheet before domain cutover."
+  },
+  "site": {
+    "brand": "REN Water",
+    "currency": "USD",
+    "url": "https://renwater.com",
+    "logo": "",
+    "nap": {
+      "verified": false,
+      "_note": "HARD GATE for LocalBusiness schema + Google Business Profile. LocalBusiness JSON-LD and the site's NAP block render ONLY when verified=true. Fill from the client (legal name, street address, city/state/ZIP, phone, hours) — the phone on the site is currently a placeholder. Proposal locates REN Water in Daytona Beach, FL.",
+      "legal_name": "",
+      "phone": "",
+      "email": "",
+      "street": "",
+      "city": "Daytona Beach",
+      "region": "FL",
+      "postal_code": "",
+      "country": "US",
+      "hours": "",
+      "map_url": "",
+      "geo": { "lat": null, "lng": null }
+    },
+    "social": [],
+    "financing": {
+      "enabled": true,
+      "approved_by": "REN Water (confirmed via Daniel Graham, 2026-08-05)",
+      "approved_date": "2026-08-05",
+      "provider": "Affirm",
+      "apr_text": "Pay over time",
+      "term_months": null,
+      "_note": "Client has their own Affirm merchant account \u2014 financing is real and enabled. APR TEXT IS DELIBERATELY RATE-FREE. The v1 site claimed '0% APR' sitewide; Affirm merchant programs commonly run 0-36% APR and the advertised rate must match the program actually offered (TILA / Reg Z advertising rules). If REN's Affirm program is genuinely 0% APR, set apr_text to '0% APR financing' and term_months, and keep the confirmation on file."
+    },
+    "claims": {
+      "nsf_certified": {
+        "enabled": false,
+        "approved_by": null,
+        "text": "Certified to NSF/ANSI 42 & 53",
+        "standards": [],
+        "_note": "Proposal calls for citing specific NSF/ANSI standard numbers. Do not enable until client supplies the actual standard numbers and certificates."
+      },
+      "made_in_america": {
+        "enabled": false,
+        "approved_by": null,
+        "text": "Engineered and assembled in the U.S.",
+        "_note": "FTC Made in USA Labeling Rule requires 'all or virtually all' domestic content. Needs written client confirmation."
+      },
+      "guarantee_120_day": {
+        "enabled": false,
+        "approved_by": null,
+        "text": "120-Day Money-Back Guarantee",
+        "_note": "Confirm exact window and terms with client."
+      },
+      "lifetime_warranty": {
+        "enabled": false,
+        "approved_by": null,
+        "text": "Limited Lifetime Warranty",
+        "_note": "Proposal states LIMITED lifetime warranty. v1 prototype said 'Lifetime Warranty' unqualified. Use client's exact warranty language."
+      }
+    },
+    "reviews": {
+      "source": null,
+      "enabled": false,
+      "_note": "HARD GATE. v1 prototype contained fabricated 'verified buyer' testimonials \u2014 removed. No review renders until a real source (Trustpilot / Judge.me / Google) is connected. Empty state shows instead."
+    }
+  },
+  "categories": [
+    {
+      "id": "whole-house",
+      "name": "Whole-House Systems",
+      "blurb": "Filtration for every tap in the home.",
+      "status": "live"
+    },
+    {
+      "id": "ro",
+      "name": "Reverse Osmosis",
+      "blurb": "Under-sink drinking water purification.",
+      "status": "live"
+    },
+    {
+      "id": "softener",
+      "name": "Salt-Free Softeners",
+      "blurb": "Scale protection without salt or wastewater.",
+      "status": "live"
+    },
+    {
+      "id": "pfas",
+      "name": "PFAS Systems",
+      "blurb": "Targeted removal of forever chemicals.",
+      "status": "live"
+    },
+    {
+      "id": "well",
+      "name": "Well Water Systems",
+      "blurb": "Iron, sulfur, sediment and bacteria on private wells.",
+      "status": "pending"
+    },
+    {
+      "id": "replacements",
+      "name": "Replacement Filters & Media",
+      "blurb": "Keep your system performing at spec.",
+      "status": "pending"
+    },
+    {
+      "id": "test-kits",
+      "name": "Water Test Kits",
+      "blurb": "Know what's in your water before you buy.",
+      "status": "pending"
+    }
+  ],
+  "products": [
+    {
+      "sku": "PLACEHOLDER-WH-ESS",
+      "verified": false,
+      "status": "live",
+      "category": "whole-house",
+      "tier": "Essential",
+      "name": "Essential Whole-House",
+      "tagline": "Core filtration for treated city water",
+      "badge": "Best for city water",
+      "price": 1199,
+      "compare_at_price": null,
+      "features": [
+        "4-stage catalytic carbon filtration",
+        "Removes chlorine, taste & odor",
+        "Up to 1,000,000 gallons",
+        "Ideal for treated city water"
+      ],
+      "specs": {
+        "capacity_gallons": 1000000,
+        "flow_rate_gpm": null,
+        "bathrooms": "1-3",
+        "dimensions": null,
+        "weight_lbs": null
+      },
+      "variants": [],
+      "featured": false
+    },
+    {
+      "sku": "PLACEHOLDER-WH-PRM",
+      "verified": false,
+      "status": "live",
+      "category": "whole-house",
+      "tier": "Premium",
+      "name": "Premium Whole-House",
+      "tagline": "Advanced multi-stage filtration",
+      "badge": "Most popular",
+      "price": 1899,
+      "compare_at_price": null,
+      "features": [
+        "Everything in Essential, plus:",
+        "Dedicated lead & heavy-metal stage",
+        "Salt-free scale protection",
+        "Optional UV bacteria purification"
+      ],
+      "specs": {
+        "capacity_gallons": null,
+        "flow_rate_gpm": null,
+        "bathrooms": "3-5",
+        "dimensions": null,
+        "weight_lbs": null
+      },
+      "variants": [
+        {
+          "sku": "PLACEHOLDER-WH-PRM-STD",
+          "label": "Standard",
+          "sublabel": "Filtration only",
+          "price": 1899,
+          "verified": false
+        },
+        {
+          "sku": "PLACEHOLDER-WH-PRM-UV",
+          "label": "+ UV",
+          "sublabel": "Bacteria purification",
+          "price": 2199,
+          "verified": false
+        },
+        {
+          "sku": "PLACEHOLDER-WH-PRM-SF",
+          "label": "+ UV + Salt-Free",
+          "sublabel": "Full protection",
+          "price": 2499,
+          "verified": false
+        }
+      ],
+      "featured": true
+    },
+    {
+      "sku": "PLACEHOLDER-WH-ULT",
+      "verified": false,
+      "status": "live",
+      "category": "whole-house",
+      "tier": "Ultimate",
+      "name": "Ultimate Whole-House",
+      "tagline": "Complete whole-home protection",
+      "badge": "Total protection",
+      "price": 2699,
+      "compare_at_price": null,
+      "features": [
+        "Everything in Premium, plus:",
+        "Dual 1-micron PFAS/PFOA removal",
+        "UV purification included",
+        "Complete home water protection"
+      ],
+      "specs": {
+        "capacity_gallons": null,
+        "flow_rate_gpm": null,
+        "bathrooms": "4-6",
+        "dimensions": null,
+        "weight_lbs": null
+      },
+      "variants": [],
+      "featured": false
+    },
+    {
+      "sku": "PLACEHOLDER-RO-PRM",
+      "verified": false,
+      "status": "live",
+      "category": "ro",
+      "tier": null,
+      "name": "Premium Reverse Osmosis",
+      "tagline": "Under-sink drinking water purification",
+      "badge": null,
+      "price": 499,
+      "compare_at_price": null,
+      "features": [],
+      "specs": {
+        "capacity_gallons": null,
+        "flow_rate_gpm": null,
+        "bathrooms": null,
+        "dimensions": null,
+        "weight_lbs": null
+      },
+      "variants": [],
+      "featured": false
+    },
+    {
+      "sku": "PLACEHOLDER-SF-COND",
+      "verified": false,
+      "status": "live",
+      "category": "softener",
+      "tier": null,
+      "name": "Salt-Free Conditioner",
+      "tagline": "Scale protection without salt",
+      "badge": null,
+      "price": 999,
+      "compare_at_price": null,
+      "features": [],
+      "specs": {
+        "capacity_gallons": null,
+        "flow_rate_gpm": null,
+        "bathrooms": null,
+        "dimensions": null,
+        "weight_lbs": null
+      },
+      "variants": [],
+      "featured": false
+    },
+    {
+      "sku": "PLACEHOLDER-PFAS-ULT",
+      "verified": false,
+      "status": "live",
+      "category": "pfas",
+      "tier": null,
+      "name": "Ultimate PFAS System",
+      "tagline": "Targeted forever-chemical removal",
+      "badge": "Forever chemicals",
+      "price": 2299,
+      "compare_at_price": null,
+      "features": [],
+      "specs": {
+        "capacity_gallons": null,
+        "flow_rate_gpm": null,
+        "bathrooms": null,
+        "dimensions": null,
+        "weight_lbs": null
+      },
+      "variants": [],
+      "featured": false
+    }
+  ],
+  "reviews": []
+}
