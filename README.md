@@ -1,10 +1,10 @@
-# ClawLock — Identity & Security for AI Agents
+# Bot Lock — Identity & Security for AI Agents
 
 **The Claude Code plugin that gives your AI agents cryptographic identity, encrypted credential storage, and immutable audit trails.**
 
-## Why ClawLock?
+## Why Bot Lock?
 
-218,000+ AI agents deployed. Most run on shared credentials with no identity, no audit trail, and no access control. ClawLock fixes that.
+218,000+ AI agents deployed. Most run on shared credentials with no identity, no audit trail, and no access control. Bot Lock fixes that.
 
 - **53% of MCP servers** use static API keys
 - **79% pass credentials** via plain environment variables
@@ -78,4 +78,4 @@ Works with: Claude Code, Claude Cowork, OpenClaw, and any MCP stdio client.
 
 BUSL-1.1 — Built by [AgentHive Inc.](https://agenthiveinc.com)
 
-**Lock your claws.** 🔒🐝
+**Lock your bots.** 🔒

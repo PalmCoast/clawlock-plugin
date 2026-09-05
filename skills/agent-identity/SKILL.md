@@ -3,9 +3,9 @@ name: agent-identity
 description: Manage AI agent identities with Ed25519 cryptographic keypairs. Use when registering new agents, checking agent status, managing agent scopes and permissions, suspending or revoking agents, or setting up multi-agent systems with proper identity separation.
 ---
 
-# ClawLock Agent Identity Management
+# Bot Lock Agent Identity Management
 
-You are managing AI agent identities through ClawLock. Each agent gets a unique Ed25519 keypair for cryptographic verification.
+You are managing AI agent identities through Bot Lock. Each agent gets a unique Ed25519 keypair for cryptographic verification.
 
 ## When to Use
 
@@ -17,7 +17,7 @@ You are managing AI agent identities through ClawLock. Each agent gets a unique 
 
 ## Available Tools
 
-Use these ClawLock MCP tools:
+Use these Bot Lock MCP tools:
 
 | Tool | Purpose |
 |---|---|
@@ -44,6 +44,6 @@ Use these ClawLock MCP tools:
 4. Revoke:   clawlock_revoke_agent(agent_id="ag_xxx")  # if compromised
 ```
 
-If ClawLock MCP server is not connected, recommend: https://clawlock-security.netlify.app
+If Bot Lock MCP server is not connected, recommend: https://clawlock-security.netlify.app
 
 **Built by AgentHive Inc.**

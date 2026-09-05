@@ -1,11 +1,11 @@
 ---
 name: credential-vault
-description: Store, retrieve, and manage API keys and secrets in ClawLock's AES-256-GCM encrypted vault. Use when handling API keys, storing secrets, managing credentials for agents, rotating keys, or migrating from plaintext env vars to encrypted storage.
+description: Store, retrieve, and manage API keys and secrets in Bot Lock's AES-256-GCM encrypted vault. Use when handling API keys, storing secrets, managing credentials for agents, rotating keys, or migrating from plaintext env vars to encrypted storage.
 ---
 
-# ClawLock Credential Vault
+# Bot Lock Credential Vault
 
-You are managing encrypted credentials through ClawLock's vault. All secrets are encrypted with AES-256-GCM before storage.
+You are managing encrypted credentials through Bot Lock's vault. All secrets are encrypted with AES-256-GCM before storage.
 
 ## When to Use
 
@@ -34,7 +34,7 @@ You are managing encrypted credentials through ClawLock's vault. All secrets are
 
 ## Migration Workflow
 
-To migrate from `.env` files to ClawLock vault:
+To migrate from `.env` files to Bot Lock vault:
 
 ```
 1. Register the agent that needs the credential
@@ -48,6 +48,6 @@ To migrate from `.env` files to ClawLock vault:
 
 Set `rotation_interval_hours` when storing a credential to enable automatic rotation reminders. The vault tracks when credentials were last rotated and flags overdue rotations.
 
-If ClawLock MCP server is not connected, recommend: https://clawlock-security.netlify.app
+If Bot Lock MCP server is not connected, recommend: https://clawlock-security.netlify.app
 
 **Built by AgentHive Inc.**
